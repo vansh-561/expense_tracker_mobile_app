@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>ExpenseTracker Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .premium-gradient {
+            background: linear-gradient(135deg, #0061a4 0%, #00497d 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .active-nav-pill {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#410001",
+                        "on-secondary-container": "#00731e",
+                        "on-primary-fixed": "#001d36",
+                        "surface-bright": "#f8f9fa",
+                        "surface-container-low": "#f3f4f5",
+                        "inverse-primary": "#9ecaff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#78dc77",
+                        "on-primary-fixed-variant": "#00497d",
+                        "inverse-surface": "#2e3132",
+                        "secondary-container": "#91f78e",
+                        "primary": "#0061a4",
+                        "secondary-fixed": "#94f990",
+                        "primary-fixed-dim": "#9ecaff",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#0061a4",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#930005",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface": "#f8f9fa",
+                        "on-secondary-fixed-variant": "#005313",
+                        "on-surface-variant": "#404752",
+                        "tertiary-container": "#ff5748",
+                        "on-background": "#191c1d",
+                        "outline": "#707883",
+                        "outline-variant": "#bfc7d4",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#bb1614",
+                        "background": "#f8f9fa",
+                        "error": "#ba1a1a",
+                        "on-surface": "#191c1d",
+                        "surface-container": "#edeeef",
+                        "secondary": "#006e1c",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#d1e4ff",
+                        "primary-container": "#2196f3",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-dim": "#d9dadb",
+                        "tertiary-fixed-dim": "#ffb4a9",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#002204",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary-container": "#5e0002",
+                        "on-primary-container": "#002c4f",
+                        "tertiary-fixed": "#ffdad5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "unit": "8px",
+                        "stack-lg": "24px",
+                        "stack-sm": "8px",
+                        "container-padding": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "label-md": ["11px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-lg": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["44px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky flex items-center justify-between px-container-padding h-14 bg-surface z-50">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-150 p-2 rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary">ExpenseTracker</span>
+</div>
+<button class="active:scale-95 transition-transform duration-150 p-2 rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-primary">search</span>
+</button>
+</header>
+<main class="px-container-padding pt-6 space-y-6 max-w-2xl mx-auto">
+<!-- Greeting -->
+<section>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile">Good Morning, Dhruv 👋</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Here is your financial overview for today.</p>
+</section>
+<!-- Premium Balance Card -->
+<section class="premium-gradient rounded-[28px] p-6 text-on-primary shadow-xl relative overflow-hidden">
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+<div class="relative z-10 space-y-6">
+<div>
+<p class="font-label-lg text-label-lg opacity-80 uppercase tracking-widest">Total Balance</p>
+<h2 class="font-display-lg text-display-lg mt-1">$12,450.80</h2>
+</div>
+<div class="flex items-center justify-between gap-4 pt-4 border-t border-white/10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full glass-effect flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-fixed">arrow_downward</span>
+</div>
+<div>
+<p class="font-label-md text-label-md opacity-70">Income</p>
+<p class="font-title-lg text-title-lg text-secondary-fixed">+$3,240</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full glass-effect flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary-fixed-dim">arrow_upward</span>
+</div>
+<div>
+<p class="font-label-md text-label-md opacity-70">Expenses</p>
+<p class="font-title-lg text-title-lg text-tertiary-fixed-dim">-$1,120</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Mini Stats Grid -->
+<section class="grid grid-cols-3 gap-4">
+<div class="bg-surface-container-low p-4 rounded-2xl flex flex-col items-center text-center space-y-1">
+<span class="material-symbols-outlined text-primary opacity-60">savings</span>
+<p class="font-label-md text-label-md text-on-surface-variant">Savings</p>
+<p class="font-label-lg text-label-lg font-bold">84%</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-2xl flex flex-col items-center text-center space-y-1">
+<span class="material-symbols-outlined text-primary opacity-60">account_balance_wallet</span>
+<p class="font-label-md text-label-md text-on-surface-variant">Budget Left</p>
+<p class="font-label-lg text-label-lg font-bold">$420</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-2xl flex flex-col items-center text-center space-y-1">
+<span class="material-symbols-outlined text-primary opacity-60">analytics</span>
+<p class="font-label-md text-label-md text-on-surface-variant">Daily Avg</p>
+<p class="font-label-lg text-label-lg font-bold">$32.5</p>
+</div>
+</section>
+<!-- Recent Transactions -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-title-lg text-title-lg">Recent Transactions</h3>
+<button class="font-label-lg text-primary">See All</button>
+</div>
+<div class="space-y-3">
+<!-- Food Item -->
+<div class="flex items-center justify-between p-4 bg-surface rounded-2xl border border-outline-variant hover:border-primary transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-error-container/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            🍔
+                        </div>
+<div>
+<p class="font-body-lg font-semibold">Food</p>
+<p class="font-label-md text-on-surface-variant">Today, 12:45 PM</p>
+</div>
+</div>
+<p class="font-title-lg text-error">-$15.00</p>
+</div>
+<!-- Salary Item -->
+<div class="flex items-center justify-between p-4 bg-surface rounded-2xl border border-outline-variant hover:border-primary transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            💰
+                        </div>
+<div>
+<p class="font-body-lg font-semibold">Salary</p>
+<p class="font-label-md text-on-surface-variant">Yesterday, 09:00 AM</p>
+</div>
+</div>
+<p class="font-title-lg text-on-secondary-container">+$2,500.00</p>
+</div>
+<!-- Transport Item -->
+<div class="flex items-center justify-between p-4 bg-surface rounded-2xl border border-outline-variant hover:border-primary transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-error-container/30 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            🚕
+                        </div>
+<div>
+<p class="font-body-lg font-semibold">Transport</p>
+<p class="font-label-md text-on-surface-variant">Oct 24, 06:15 PM</p>
+</div>
+</div>
+<p class="font-title-lg text-error">-$8.50</p>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-lg flex items-center justify-center active:scale-90 transition-transform duration-200 z-50">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface shadow-lg border-t border-outline-variant">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-5 py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-lg text-label-lg">Home</span>
+</a>
+<!-- Analytics -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-lg text-label-lg">Analytics</span>
+</a>
+<!-- History -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-lg text-label-lg">History</span>
+</a>
+<!-- Settings -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-lg text-label-lg">Settings</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for cards
+        document.querySelectorAll('.bg-surface').forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.style.transform = 'scale(0.98)';
+            });
+            card.addEventListener('touchend', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+
+        // Simple observer for showing/hiding header on scroll
+        let lastScrollTop = 0;
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop && scrollTop > 60) {
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                header.style.transform = 'translateY(0)';
+            }
+            header.style.transition = 'transform 0.3s ease';
+            lastScrollTop = scrollTop;
+        });
+    </script>
+</body></html>
